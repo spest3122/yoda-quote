@@ -1,0 +1,331 @@
+<!doctype html>
+<html lang="en">
+    <head>
+        <meta charset="UTF-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+        <title>Yoda Wisdom</title>
+        <style>
+            :root {
+                /* Keep the green text color for consistency with the design */
+                --text-color: #7d9f64;
+                --yoda-skin: #7d9f64;
+                --yoda-dark: #5b7a44;
+                --yoda-inner-ear: #526b3e;
+            }
+
+            body {
+                margin: 0;
+                padding: 0;
+                height: 100vh;
+                /* Combined the hyperspace image with a CSS starfield overlay */
+                background-image:
+                    radial-gradient(1px 1px at 20px 30px, #fff, rgba(0, 0, 0, 0)),
+                    radial-gradient(1px 1px at 40px 70px, #fff, rgba(0, 0, 0, 0)),
+                    radial-gradient(1.5px 1.5px at 50px 160px, #fff, rgba(0, 0, 0, 0)),
+                    radial-gradient(1px 1px at 80px 120px, #fff, rgba(0, 0, 0, 0)),
+                    radial-gradient(1.5px 1.5px at 110px 210px, #fff, rgba(0, 0, 0, 0)),
+                    radial-gradient(2px 2px at 150px 30px, #fff, rgba(0, 0, 0, 0)),
+                    radial-gradient(1px 1px at 200px 90px, #fff, rgba(0, 0, 0, 0)),
+                    radial-gradient(1.5px 1.5px at 250px 250px, #fff, rgba(0, 0, 0, 0)),
+                    url("image_0.png"); /* Fallback/Base image */
+                background-color: #0b1116;
+                background-size:
+                    300px 300px,
+                    400px 400px,
+                    350px 350px,
+                    280px 280px,
+                    320px 320px,
+                    450px 450px,
+                    200px 200px,
+                    380px 380px,
+                    cover;
+                background-position: center;
+                background-repeat:
+                    repeat, repeat, repeat, repeat, repeat, repeat, repeat, repeat, no-repeat;
+                background-attachment: fixed;
+                color: var(--text-color);
+                font-family: "Courier New", Courier, monospace;
+                display: flex;
+                justify-content: center;
+                align-items: center;
+                overflow: hidden;
+                user-select: none;
+            }
+
+            /* Quote Container */
+            .quote-container {
+                text-align: center;
+                max-width: 600px;
+                padding: 30px;
+                z-index: 2;
+                cursor: pointer;
+                /* Add a subtle dark background overlay for text readability */
+                background-color: rgba(11, 17, 22, 0.75);
+                border-radius: 10px;
+                box-shadow: 0 0 25px rgba(0, 0, 0, 0.6);
+            }
+
+            #quote {
+                font-size: 2rem;
+                line-height: 1.5;
+                margin: 0;
+                /* Keep the green glow effect */
+                text-shadow: 0 0 10px rgba(125, 159, 100, 0.8);
+                transition: opacity 0.5s ease;
+            }
+
+            /* Scaled-up Yoda Widget */
+            .yoda-widget {
+                position: absolute;
+                bottom: 30px;
+                right: 40px;
+                width: 240px;
+                height: 240px;
+                z-index: 3;
+                display: flex;
+                flex-direction: column;
+                align-items: center;
+                justify-content: flex-end;
+                /* Ensure the widget is also visible over the background */
+                background-color: rgba(11, 17, 22, 0.5);
+                border-radius: 20px;
+                padding: 15px;
+                box-sizing: border-box;
+            }
+
+            /* Yoda's giant detailed ears */
+            .ears {
+                position: absolute;
+                bottom: 95px;
+                width: 270px;
+                height: 45px;
+                /* Added a gradient to simulate darker/pinker inner depth */
+                background: linear-gradient(
+                    90deg,
+                    var(--yoda-skin) 0%,
+                    var(--yoda-inner-ear) 20%,
+                    var(--yoda-skin) 45%,
+                    var(--yoda-skin) 55%,
+                    var(--yoda-inner-ear) 80%,
+                    var(--yoda-skin) 100%
+                );
+                border-radius: 50% 50% 20% 20%;
+                clip-path: polygon(
+                    0% 40%,
+                    15% 10%,
+                    35% 5%,
+                    50% 30%,
+                    65% 5%,
+                    85% 10%,
+                    100% 40%,
+                    85% 90%,
+                    50% 50%,
+                    15% 90%
+                );
+            }
+
+            /* Yoda's Head */
+            .head {
+                position: relative;
+                width: 130px;
+                height: 100px;
+                background-color: var(--yoda-skin);
+                border-radius: 55% 55% 42% 42%;
+                display: flex;
+                justify-content: space-evenly;
+                align-items: center;
+                padding: 10px 12px 0 12px;
+                box-sizing: border-box;
+                box-shadow: inset 0 -12px 0 var(--yoda-dark);
+                z-index: 2;
+            }
+
+            /* Wise wrinkles/Brow ridge */
+            .brow-ridge {
+                position: absolute;
+                top: 18px;
+                width: 85px;
+                height: 6px;
+                background-color: var(--yoda-dark);
+                border-radius: 3px;
+                opacity: 0.6;
+            }
+
+            /* Nose */
+            .nose {
+                position: absolute;
+                top: 52px;
+                left: 50%;
+                transform: translateX(-50%);
+                width: 16px;
+                height: 10px;
+                background-color: var(--yoda-dark);
+                border-radius: 4px 4px 8px 8px;
+                opacity: 0.8;
+            }
+
+            /* Mouth */
+            .mouth {
+                position: absolute;
+                bottom: 22px;
+                left: 50%;
+                transform: translateX(-50%);
+                width: 35px;
+                height: 3px;
+                background-color: var(--yoda-dark);
+                border-radius: 50%;
+            }
+
+            /* The Eyes with eyelids */
+            .eye-container {
+                position: relative;
+                width: 32px;
+                height: 32px;
+                border-radius: 50%;
+                overflow: hidden;
+                border: 2px solid var(--yoda-dark);
+                background-color: #ffffff;
+            }
+
+            /* Heavy eyelids for that iconic sleepy/wise expression */
+            .eyelid {
+                position: absolute;
+                top: 0;
+                left: 0;
+                width: 100%;
+                height: 35%;
+                background-color: var(--yoda-dark);
+                z-index: 2;
+            }
+
+            .eye {
+                width: 100%;
+                height: 100%;
+                position: relative;
+                display: flex;
+                justify-content: center;
+                align-items: center;
+            }
+
+            /* Pupils that will move */
+            .pupil {
+                width: 15px;
+                height: 15px;
+                background-color: #111;
+                border-radius: 50%;
+                position: absolute;
+                top: 8px;
+                left: 8px;
+            }
+
+            /* Yoda's Robe/Body with inner tunic details */
+            .robe {
+                width: 110px;
+                height: 65px;
+                background-color: #d2b48c;
+                border-radius: 35% 35% 0 0;
+                margin-top: -12px;
+                z-index: 1;
+                box-shadow: inset 0 10px 0 #b59975;
+                position: relative;
+                overflow: hidden;
+            }
+
+            /* Inner brown cowl/tunic line */
+            .robe::before {
+                content: "";
+                position: absolute;
+                top: 0;
+                left: 50%;
+                transform: translateX(-50%);
+                border-left: 20px solid transparent;
+                border-right: 20px solid transparent;
+                border-top: 25px solid #5c4033;
+            }
+        </style>
+    </head>
+    <body>
+        <div class="quote-container" onclick="getNewQuote()">
+            <p id="quote">"Do. Or do not. There is no try."</p>
+        </div>
+
+        <div class="yoda-widget">
+            <div class="ears"></div>
+            <div class="head">
+                <div class="brow-ridge"></div>
+                <div class="eye-container">
+                    <div class="eyelid"></div>
+                    <div class="eye">
+                        <div class="pupil"></div>
+                    </div>
+                </div>
+                <div class="nose"></div>
+                <div class="eye-container">
+                    <div class="eyelid"></div>
+                    <div class="eye">
+                        <div class="pupil"></div>
+                    </div>
+                </div>
+                <div class="mouth"></div>
+            </div>
+            <div class="robe"></div>
+        </div>
+
+        <script>
+            // 1. Yoda Quotes Database[cite: 1]
+            const yodaQuotes = [
+                "Do. Or do not. There is no try.",
+                "Minds clear must be, to find the villains behind this plot.",
+                "Patience, have you.",
+                "Wars not make one great.",
+                "Pass on what you have learned. Strength, mastery. But weakness, folly, failure also. Yes, failure most of all. The greatest teacher, failure is.",
+                "Fear is the path to the dark side. Fear leads to anger. Anger leads to hate. Hate leads to suffering.",
+                "Once you start down the dark path, forever will it dominate your destiny.",
+                "In a dark place we find ourselves, and more than a little knowledge lights our way.",
+                "The size of the helper matters not, look at me. Judge me by my size, do you?",
+                "Your path you must decide.",
+                "Always pass on what you have learned.",
+            ];
+
+            const quoteElement = document.getElementById("quote");
+
+            function getNewQuote() {
+                // Fade out
+                quoteElement.style.opacity = 0;
+
+                setTimeout(() => {
+                    // Pick a random quote
+                    const randomIndex = Math.floor(Math.random() * yodaQuotes.length);
+                    quoteElement.innerText = `"${yodaQuotes[randomIndex]}"`;
+                    // Fade back in
+                    quoteElement.style.opacity = 1;
+                }, 500);
+            }
+
+            // 2. Eye Tracking Logic[cite: 1]
+            const pupils = document.querySelectorAll(".pupil");
+
+            window.addEventListener("mousemove", (e) => {
+                pupils.forEach((pupil) => {
+                    // Get the center of the pupil's eye container
+                    const eyeRect = pupil.parentElement.getBoundingClientRect();
+                    const eyeX = eyeRect.left + eyeRect.width / 2;
+                    const eyeY = eyeRect.top + eyeRect.height / 2;
+
+                    // Calculate angle between eye and mouse
+                    const angle = Math.atan2(e.clientY - eyeY, e.clientX - eyeX);
+
+                    // Distance the pupil can realistically move from center
+                    const maxDistance = 5;
+
+                    // Calculate new X and Y coordinates for the pupil
+                    const pupilX = Math.cos(angle) * maxDistance;
+                    const pupilY = Math.sin(angle) * maxDistance;
+
+                    // Apply translation
+                    pupil.style.transform = `translate(${pupilX}px, ${pupilY}px)`;
+                });
+            });
+        </script>
+    </body>
+</html>
